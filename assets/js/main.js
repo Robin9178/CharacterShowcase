@@ -256,3 +256,32 @@
     }
   });
 })();
+
+// Hidden image dialog for the special-thanks easter egg.
+(function () {
+  var dialog = document.getElementById("wangnidi-dialog");
+  if (!dialog) return;
+  var triggers = document.querySelectorAll("[data-mystery-trigger]");
+  var closeBtn = dialog.querySelector("[data-mystery-close]");
+
+  triggers.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      if (typeof dialog.showModal === "function") dialog.showModal();
+      else dialog.setAttribute("open", "");
+    });
+  });
+
+  if (closeBtn) {
+    closeBtn.addEventListener("click", function () {
+      if (typeof dialog.close === "function") dialog.close();
+      else dialog.removeAttribute("open");
+    });
+  }
+
+  dialog.addEventListener("click", function (event) {
+    if (event.target === dialog) {
+      if (typeof dialog.close === "function") dialog.close();
+      else dialog.removeAttribute("open");
+    }
+  });
+})();
