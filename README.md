@@ -35,14 +35,14 @@ python -m http.server 8000
 
 ## 图片目录
 
-- `assets/images/`：23 张 WebP；本体 10 张（`robin-*`）、SP 9 张（`sp-*`）、绝区零联动 4 张（`zzz-*`）
+- `assets/images/`：28 张 WebP；本体 11 张（`robin-*`、`lc-nightglow`）、SP 10 张（`sp-*`、`lc-rise-and-sing`）、绝区零联动 5 张（`zzz-*`）、周边 2 张（`merch-impression-*`）
 - 图片尺寸与逐图来源见 `sources.html#images`；画廊按 `assets/images/` 相对路径引用
 
 ## 后续替换 / 新增图片（5 步以内）
 
 1. 把新图片转为 WebP（建议宽度 ≤ 1800 px、单张 ≤ 500 KB），保持文件名覆盖 `assets/images/` 下对应文件，或使用新文件名。
 2. 如使用新文件名，在 `gallery.html` 中找到对应 `<button class="tile" ...>`，修改其中的 `data-full`、`data-width`、`data-height`、`data-alt` 和 `<img src>`；`data-source` 指向 `sources.html` 中对应图片行。
-3. 在 `sources.html` 找到对应图片行（`id="img-01"` … `id="img-23"`）更新文件名 / 来源页面 / 访问日期；新增图片则复制一行并顺延编号，同时在 `gallery.html` 添加对应按钮。
+3. 在 `sources.html` 找到对应图片行（`id="img-01"` … `id="img-28"`）更新文件名 / 来源页面 / 访问日期；新增图片则复制一行并顺延编号，同时在 `gallery.html` 添加对应按钮。
 4. 在 `character.html` / `character-sp.html` / `zzz-robin.html` / `index.html` 中如引用了该图，同步替换路径。
 5. 提交并推送到 `main`，等待 GitHub Pages 自动重新构建（通常 1–2 分钟）。
 

@@ -4537,3 +4537,129 @@ body[data-theme="zzz"] {
     gap: 14px;
   }
 }
+
+/* ---------- Round 3: light-cone art, credit links, home merch ---------- */
+.lc-art {
+  margin: 0 0 4px;
+  max-width: 440px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+
+.lc-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.credits-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.credits-link:hover {
+  color: var(--accent);
+}
+
+.home-merch__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 4vw, 56px);
+  margin-top: clamp(28px, 4vw, 52px);
+}
+
+.home-merch__card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.home-merch__media {
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--surface-2);
+}
+
+.home-merch__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.home-merch__card--contain .home-merch__media img {
+  object-fit: contain;
+  padding: 5% 0;
+}
+
+.home-merch__card:hover .home-merch__media img {
+  transform: scale(1.03);
+}
+
+.home-merch__body {
+  display: block;
+  padding-top: 16px;
+}
+
+.home-merch__kicker {
+  display: block;
+  color: var(--faint);
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.home-merch__body h3 {
+  margin: 8px 0 10px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 1.8vw, 1.7rem);
+  font-weight: 500;
+  line-height: 1.35;
+  transition: color 0.25s ease;
+}
+
+.home-merch__card:hover .home-merch__body h3 {
+  color: var(--accent);
+}
+
+.home-merch__meta {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.home-merch__meta strong {
+  color: var(--accent);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+.home-merch__meta > span {
+  margin-left: 6px;
+  color: var(--faint);
+  font-size: 11.5px;
+}
+
+.home-merch__cta {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--accent);
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+}
+
+@media (max-width: 640px) {
+  .home-merch__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+}
