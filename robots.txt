@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://robin9178.github.io/CharacterShowcase/sitemap.xml
