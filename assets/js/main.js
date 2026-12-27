@@ -128,7 +128,8 @@
   function updateCount() {
     var tiles = visibleTiles();
     if (countEl) {
-      countEl.textContent = "显示 " + tiles.length + " 张 · 共 13 张";
+      var totalTiles = gallery ? gallery.querySelectorAll(".tile").length : 0;
+      countEl.textContent = "显示 " + tiles.length + " 张 · 共 " + totalTiles + " 张";
     }
     return tiles;
   }
@@ -158,7 +159,7 @@
   });
 
   var initialGroup = new URLSearchParams(window.location.search).get("group");
-  if (initialGroup === "robin" || initialGroup === "sp") {
+  if (initialGroup === "robin" || initialGroup === "sp" || initialGroup === "zzz") {
     applyFilter(initialGroup);
   } else {
     applyFilter("all");

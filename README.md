@@ -1,6 +1,6 @@
 # 知更鸟 Robin · 晴歌 — Character Showcase
 
-《崩坏：星穹铁道》知更鸟（Robin）与 SP 形态「知更鸟·晴歌」的单角色编辑式展示站。
+《崩坏：星穹铁道》知更鸟（Robin）、SP 形态「知更鸟·晴歌」与《绝区零》联动知更鸟的单角色编辑式展示站。
 
 - 线上站点：https://robin9178.github.io/CharacterShowcase/
 - 仓库地址：https://github.com/Robin9178/CharacterShowcase
@@ -11,11 +11,14 @@
 | 页面 | 内容 |
 | --- | --- |
 | `index.html` | 全屏首屏、角色名、短台词、「听她唱歌」入口 |
-| `character.html` | 本体「知更鸟」角色介绍与战斗机制 |
-| `character-sp.html` | SP「知更鸟·晴歌」角色介绍与战斗机制 |
-| `music.html` | 6 首歌曲 / PV 的官方外链（不托管音频、不内嵌播放器） |
-| `gallery.html` | 13 张图片，按本体 / SP 分组，支持筛选与灯箱 |
-| `sources.html` | 逐图、逐歌曲、逐条补充事实的来源与访问日期 |
+| `character.html` | 本体「知更鸟」：人物关系、四语配音、角色弧线、战斗机制、专属光锥、相关影像与立绘 |
+| `character-sp.html` | SP「知更鸟·晴歌」：记忆命途、气氛值与三只忆灵、Fever、专属光锥与相关影像 |
+| `zzz-robin.html` | 《绝区零》3.4 联动知更鸟：以太·防护、音擎「星韵流彩」、时装与官方影像 |
+| `music.html` | 7 首官方 / 官方影像相关曲目 + 5 首同人曲目的官方与平台外链；10 首歌词可展开，来源逐首标注；不托管音频、不内嵌播放器 |
+| `gallery.html` | 23 张图片，按星铁本体 / 星铁 SP / 绝区零联动分组，支持筛选与灯箱 |
+| `merchandise.html` | 19 条官方商品（16 条淘宝 + 3 条米游铺补充）、芬达联名套装与粘土人；不含广告，全部为参考价 |
+| `sources.html` | 逐图、逐歌曲、逐条补充事实与周边条目的来源、访问日期、冲突取舍与致谢 |
+| `404.html` | 静态 404 页，含返回首页与导航 |
 
 ## 技术
 
@@ -32,19 +35,29 @@ python -m http.server 8000
 
 ## 图片目录
 
-- `assets/images/`：13 张 WebP；本体 7 张（`robin-*`），SP 6 张（`sp-*`）
-- 图片尺寸与逐图来源见 `sources.html#images`
+- `assets/images/`：23 张 WebP；本体 10 张（`robin-*`）、SP 9 张（`sp-*`）、绝区零联动 4 张（`zzz-*`）
+- 图片尺寸与逐图来源见 `sources.html#images`；画廊按 `assets/images/` 相对路径引用
 
 ## 后续替换 / 新增图片（5 步以内）
 
 1. 把新图片转为 WebP（建议宽度 ≤ 1800 px、单张 ≤ 500 KB），保持文件名覆盖 `assets/images/` 下对应文件，或使用新文件名。
-2. 如使用新文件名，在 `gallery.html` 中找到对应 `<button class="tile" ...>`，修改其中的 `data-full`、`data-width`、`data-height`、`data-alt` 和 `<img src>`。
-3. 在 `sources.html` 找到对应图片行（`id="img-01"` …）更新文件名 / 来源页面 / 访问日期；新增图片则复制一行并顺延编号，同时在 `gallery.html` 添加对应按钮并保持 `data-source` 指向该行。
-4. 在 `character.html` / `character-sp.html` / `index.html` 中如引用了该图，同步替换路径。
+2. 如使用新文件名，在 `gallery.html` 中找到对应 `<button class="tile" ...>`，修改其中的 `data-full`、`data-width`、`data-height`、`data-alt` 和 `<img src>`；`data-source` 指向 `sources.html` 中对应图片行。
+3. 在 `sources.html` 找到对应图片行（`id="img-01"` … `id="img-23"`）更新文件名 / 来源页面 / 访问日期；新增图片则复制一行并顺延编号，同时在 `gallery.html` 添加对应按钮。
+4. 在 `character.html` / `character-sp.html` / `zzz-robin.html` / `index.html` 中如引用了该图，同步替换路径。
 5. 提交并推送到 `main`，等待 GitHub Pages 自动重新构建（通常 1–2 分钟）。
 
 ## 音乐说明
 
-- 歌曲只提供官方页面外链（QQ 音乐 / Bilibili / 米哈游与 HoYoverse 官方公告），全部 `target="_blank"` 且 `rel="noopener noreferrer"`。
-- 站点不包含音频文件与自动播放器。
+- 歌曲只提供官方页面与平台外链（QQ 音乐 / 网易云音乐 / Bilibili / 米哈游与 HoYoverse 官方公告），全部 `target="_blank"` 且 `rel="noopener noreferrer"`；同人曲目明确标注“非官方”。
+- 站点不包含音频文件与自动播放器；《琴瑟和鸣》按站主要求作为纯音乐处理，不展开歌词。
 - 《在最美丽的一天》仅出现在官方角色故事文本中，未找到官方发行音源，因此不列为可跳转曲目；详情见 `sources.html#songs` 与 `music.html` 页脚说明。
+
+## 来源与致谢
+
+- 逐项来源、访问日期与冲突说明见 `sources.html`；图片版权与歌词版权由站主处理。
+- 致谢与游戏名单见 `sources.html#credits`。
+
+## 缺失项（待站主补充官方链接后收录）
+
+- 小不点猫猫系列、知更鸟·晴歌 1/7 手办：未取得官方商品页与官方定价，未写入页面。
+- 部分曲目缺少官方 Bilibili 投稿或网易云条目，已在音乐页与来源页标注来源边界。
