@@ -50,7 +50,7 @@
         <p class="hero__meta">Honkai: Star Rail · Character Archive — 01</p>
         <div class="hero__content">
           <h1 class="hero__title" id="hero-title">
-            <span class="hero__title-cn">知更鸟</span>
+            <span class="hero__title-cn">知更<span class="hero__title-tail">鸟<button class="hero__secret" type="button" data-console-trigger aria-label="标题装饰" aria-haspopup="dialog" aria-controls="console-gate" tabindex="-1"></button></span></span>
             <span class="hero__title-en">Robin</span>
           </h1>
           <blockquote class="hero__quote">
@@ -312,6 +312,15 @@
     </div>
   </footer>
 
+  <dialog class="console-gate" id="console-gate" aria-labelledby="console-gate-title">
+    <form class="console-gate__form" id="console-gate-form" novalidate autocomplete="off">
+      <button class="console-gate__close" type="button" data-gate-close aria-label="关闭">×</button>
+      <p class="eyebrow">Private / 仅限本人</p>
+      <h2 id="console-gate-title">请输入口令</h2>
+      <input class="console-gate__input" id="console-gate-input" name="gate" type="password" placeholder="口令" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="访问口令" required>
+      <button class="console-gate__submit" type="submit">确认</button>
+    </form>
+  </dialog>
   <dialog class="mystery-dialog" id="wangnidi-dialog" aria-labelledby="mystery-title">
     <div class="mystery-dialog__inner">
       <button class="mystery-dialog__close" type="button" data-mystery-close aria-label="关闭隐藏图片">×</button>

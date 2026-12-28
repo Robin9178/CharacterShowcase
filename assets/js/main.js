@@ -285,3 +285,81 @@
     }
   });
 })();
+
+/* ---------- Private console gate ---------- */
+(function () {
+  "use strict";
+  var STORAGE_KEY = "robin_console_unlocked";
+  var GATE_PASSWORD = "DB4886";
+  var gate = document.getElementById("console-gate");
+  if (!gate) return;
+  var form = gate.querySelector("form");
+  var input = gate.querySelector("input");
+  var triggers = document.querySelectorAll("[data-console-trigger]");
+  var closeBtn = gate.querySelector("[data-gate-close]");
+
+  function isUnlocked() {
+    try { return sessionStorage.getItem(STORAGE_KEY) === "1"; } catch (e) { return false; }
+  }
+
+  function openGate() {
+    if (isUnlocked()) {
+      window.location.href = "console.html";
+      return;
+    }
+    gate.classList.remove("is-error");
+    if (input) {
+      input.value = "";
+      input.removeAttribute("aria-invalid");
+    }
+    if (typeof gate.showModal === "function") gate.showModal();
+    else gate.setAttribute("open", "");
+    if (input) {
+      window.setTimeout(function () { input.focus(); }, 60);
+    }
+  }
+
+  function closeGate() {
+    if (typeof gate.close === "function") gate.close();
+    else gate.removeAttribute("open");
+  }
+
+  triggers.forEach(function (trigger) {
+    trigger.addEventListener("click", function (event) {
+      event.preventDefault();
+      openGate();
+    });
+  });
+
+  if (closeBtn) closeBtn.addEventListener("click", closeGate);
+
+  gate.addEventListener("click", function (event) {
+    if (event.target === gate) closeGate();
+  });
+
+  gate.addEventListener("cancel", function () {
+    gate.classList.remove("is-error");
+  });
+
+  if (form && input) {
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (input.value.trim() === GATE_PASSWORD) {
+        try { sessionStorage.setItem(STORAGE_KEY, "1"); } catch (e) {}
+        closeGate();
+        window.location.href = "console.html";
+      } else {
+        gate.classList.remove("is-error");
+        void gate.offsetWidth;
+        gate.classList.add("is-error");
+        input.value = "";
+        input.setAttribute("aria-invalid", "true");
+        input.focus();
+      }
+    });
+    input.addEventListener("input", function () {
+      gate.classList.remove("is-error");
+      input.removeAttribute("aria-invalid");
+    });
+  }
+})();
