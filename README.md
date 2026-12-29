@@ -19,6 +19,8 @@
 | `merchandise.html` | 19 条官方商品（16 条淘宝 + 3 条米游铺补充）、芬达联名套装与粘土人；不含广告，全部为参考价 |
 | `sources.html` | 逐图、逐歌曲、逐条补充事实与周边条目的来源、访问日期、冲突取舍与致谢 |
 | `console.html` | 站主专属控制台（不在公开导航中；未解锁访问会自动返回首页） |
+| `haavk.html` | 控制台内 HAAVK 哈夫克企业档案（冷蓝企业风；需解锁；含企业概览、设施、Relink、数据看板、员工入口与 4886 合作标识） |
+| `employees.html` | 控制台内「年度优秀员工」：知更鸟与狗鳖档案（需解锁；狗鳖简介暂未开放） |
 | `404.html` | 静态 404 页，含返回首页与导航 |
 
 ## 技术
@@ -36,7 +38,7 @@ python -m http.server 8000
 
 ## 图片目录
 
-- `assets/images/`：29 张 WebP；本体 11 张（`robin-*`、`lc-nightglow`）、SP 10 张（`sp-*`、`lc-rise-and-sing`）、绝区零联动 5 张（`zzz-*`）、周边 2 张（`merch-impression-*`）、彩蛋 1 张（`wangnidi.webp`，特别鸣谢隐藏图片弹层）
+- `assets/images/`：30 张 WebP；本体 11 张（`robin-*`、`lc-nightglow`）、SP 10 张（`sp-*`、`lc-rise-and-sing`）、绝区零联动 5 张（`zzz-*`）、周边 2 张（`merch-impression-*`）、彩蛋 1 张（`wangnidi.webp`，特别鸣谢隐藏图片弹层）、HAAVK 档案 1 张（`haavk-goubie.webp`，年度优秀员工「狗鳖」；CC0）
 - 图片尺寸与逐图来源见 `sources.html#images`；画廊按 `assets/images/` 相对路径引用
 
 ## 后续替换 / 新增图片（5 步以内）
@@ -57,6 +59,8 @@ python -m http.server 8000
 
 - 逐项来源、访问日期与冲突说明见 `sources.html`；图片版权与歌词版权由站主处理。
 - 致谢与游戏名单见 `sources.html#credits`。
+- HAAVK 企业档案与员工档案的来源见 `sources.html#facts`（F-24 – F-32）与 `sources.html#img-30`；边牧图来自 PublicDomainPictures（Karen Arnold，CC0），经 Wikimedia Commons 获取。
+- `haavk.html`、`employees.html` 与 `console.html` 均需在隐藏入口输入 DB4886 解锁后访问，不在公开导航与 sitemap 中。
 
 ## 缺失项（待站主补充官方链接后收录）
 

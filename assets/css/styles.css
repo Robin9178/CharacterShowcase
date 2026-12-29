@@ -5421,3 +5421,49 @@ body[data-theme="console"] {
   .console-footer__inner { align-items: flex-start; }
   .console-section-head h2 { font-size: clamp(2rem, 9vw, 2.8rem); }
 }
+
+
+/* HAAVK entry on console (2026-12-29) */
+.console-bar__link {
+  font-family: var(--font-mono, ui-monospace, "SFMono-Regular", Consolas, monospace);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  text-decoration: none;
+  padding: 6px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+.console-bar__link:hover,
+.console-bar__link:focus-visible {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+.module-card--link {
+  text-decoration: none;
+  color: inherit;
+}
+.module-card--link:hover,
+.module-card--link:focus-visible {
+  background: var(--surface-2);
+}
+.module-card--link h3 {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.module-card__tag {
+  font-family: var(--font-mono, ui-monospace, "SFMono-Regular", Consolas, monospace);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  font-weight: 400;
+  color: var(--accent);
+}
+.module-card__status--live { color: var(--accent); }
+@media (max-width: 560px) {
+  .console-bar__status { display: none; }
+}
