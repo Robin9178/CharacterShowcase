@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HAAVK 方块 · 俄罗斯方块 | 私人控制台</title>
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="theme-color" content="#050D18">
+  <script>try{if(sessionStorage.getItem("robin_console_unlocked")!=="1"){window.location.replace("index.html");}}catch(e){window.location.replace("index.html");}</script>
+  <style>
+    *,*::before,*::after{box-sizing:border-box}
+    :root{--bg:#050d18;--bg2:#0a1b2e;--bg3:#12304f;--line:rgba(125,163,222,.2);--line2:rgba(125,163,222,.42);--text:#edf4ff;--muted:#a3b6cf;--faint:#6f88a6;--blue:#4d8dff;--blue2:#8ab6ff;--cyan:#6bd4ff;--serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",Georgia,serif;--sans:"Inter","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;--mono:"JetBrains Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace}
+    html{-webkit-text-size-adjust:100%}
+    body{margin:0;min-height:100vh;background:radial-gradient(900px 600px at 82% -10%,rgba(77,141,255,.22),transparent 62%),radial-gradient(760px 520px at 0 50%,rgba(30,92,160,.18),transparent 62%),linear-gradient(180deg,var(--bg) 0%,#07131f 42%,var(--bg2) 100%);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(126,167,230,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(126,167,230,.05) 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(180deg,rgba(0,0,0,.9),rgba(0,0,0,.4) 60%,rgba(0,0,0,.75))}
+    body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;background:repeating-linear-gradient(180deg,rgba(150,195,255,.03) 0 1px,transparent 1px 4px)}
+    a{color:inherit;text-decoration:none}
+    a:hover{color:var(--blue2)}
+    button{font:inherit}
+    .tg-shell{width:100%;max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,44px);position:relative;z-index:1}
+    .tg-header{position:sticky;top:0;z-index:40;background:rgba(5,13,24,.82);border-bottom:1px solid var(--line);backdrop-filter:blur(18px)}
+    .tg-header__inner{display:flex;align-items:center;justify-content:space-between;gap:14px;height:64px}
+    .tg-brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.22em;color:#fff;flex:none}
+    .tg-brand svg{width:26px;height:26px;color:var(--blue)}
+    .tg-brand small{display:block;font-weight:400;font-size:9px;letter-spacing:.2em;color:var(--faint)}
+    .tg-nav{display:flex;align-items:center;gap:18px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--muted);flex-wrap:wrap}
+    .tg-nav a{padding:6px 0;border-bottom:1px solid transparent}
+    .tg-nav a:hover{border-color:var(--blue);color:#fff}
+    .tg-main{padding:clamp(22px,4vw,40px) 0 36px}
+    .tg-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px 30px;margin-bottom:22px}
+    .tg-eyebrow{margin:0 0 8px;display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--blue2);text-transform:uppercase}
+    .tg-eyebrow::before{content:"";width:26px;height:1px;background:var(--blue)}
+    .tg-title{margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(2rem,4vw,3.2rem);line-height:1.1;color:#fff}
+    .tg-title em{font-style:normal;color:var(--blue2)}
+    .tg-lead{margin:0;max-width:34em;color:var(--muted);font-size:13px;line-height:1.85}
+    .tg-lead b{color:var(--blue2);font-weight:500}
+    .tg-layout{display:grid;grid-template-columns:minmax(0,300px) minmax(0,320px);gap:clamp(20px,4vw,46px);justify-content:center;align-items:start}
+    .tg-stage{position:relative;width:100%;max-width:300px;aspect-ratio:1/2;margin:0 auto;border:1px solid var(--line2);border-radius:6px;overflow:hidden;background:#04101f;box-shadow:0 26px 70px -30px rgba(77,141,255,.55),inset 0 0 0 1px rgba(255,255,255,.03)}
+    #board{display:block;width:100%;height:100%}
+    .tg-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;background:rgba(4,13,24,.86);backdrop-filter:blur(4px);z-index:2}
+    .tg-overlay[hidden]{display:none}
+    .tg-overlay h2{margin:0;font-family:var(--serif);font-weight:500;font-size:1.7rem;line-height:1.2;color:#fff}
+    .tg-overlay p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.8}
+    .tg-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 18px;border:1px solid var(--line2);border-radius:2px;background:transparent;color:var(--text);font-family:var(--mono);font-size:11px;letter-spacing:.12em;cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .2s;touch-action:manipulation}
+    .tg-btn:hover{border-color:var(--blue);background:rgba(77,141,255,.12);color:#fff}
+    .tg-btn:active{transform:translateY(1px)}
+    .tg-btn--primary{background:var(--blue);border-color:var(--blue);color:#031020;font-weight:700}
+    .tg-btn--primary:hover{background:#6ba2ff;color:#031020}
+    .tg-btn:focus-visible,.tg-pad button:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+    .tg-panel{display:grid;gap:12px;min-width:0}
+    .tg-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .tg-stat{border:1px solid var(--line);background:linear-gradient(155deg,rgba(16,41,68,.82),rgba(7,19,34,.8));border-radius:2px;padding:12px 14px;min-width:0}
+    .tg-stat span{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.18em;color:var(--faint);text-transform:uppercase}
+    .tg-stat b{display:block;margin-top:4px;font-family:var(--mono);font-weight:600;font-size:1.45rem;line-height:1.2;color:#fff;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+    .tg-stat--best b{color:var(--blue2)}
+    .tg-next{display:flex;align-items:center;justify-content:space-between;gap:16px;border:1px solid var(--line);background:rgba(9,25,43,.68);border-radius:2px;padding:12px 14px}
+    .tg-next__label{font-family:var(--mono);font-size:9px;letter-spacing:.18em;color:var(--faint);text-transform:uppercase}
+    .tg-next__label b{display:block;margin-top:5px;font-family:var(--serif);font-weight:500;font-size:1.05rem;letter-spacing:.02em;color:var(--text);text-transform:none}
+    #next{width:96px;height:96px;flex:none;border:1px solid var(--line);border-radius:2px;background:#04101f}
+    .tg-actions{display:flex;flex-wrap:wrap;gap:10px}
+    .tg-actions .tg-btn{flex:1 1 120px}
+    .tg-pad{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+    .tg-pad button{min-height:50px;border:1px solid var(--line2);border-radius:2px;background:rgba(13,34,58,.72);color:var(--text);font-size:18px;line-height:1;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;transition:background .15s,border-color .15s}
+    .tg-pad button small{display:block;font-family:var(--mono);font-size:8px;letter-spacing:.1em;color:var(--faint);margin-top:4px}
+    .tg-pad button:active,.tg-pad button.is-down{background:rgba(77,141,255,.28);border-color:var(--blue)}
+    .tg-pad button span{display:flex;flex-direction:column;align-items:center;justify-content:center}
+    .tg-keys{border-top:1px solid var(--line);padding-top:10px;margin:0;color:var(--faint);font-family:var(--mono);font-size:10px;line-height:1.9}
+    .tg-keys b{color:var(--muted);font-weight:500}
+    .tg-foot{border-top:1px solid var(--line);padding:16px 0 22px;position:relative;z-index:1}
+    .tg-foot__inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--faint);text-transform:uppercase}
+    .tg-foot__inner b{color:var(--blue2);font-weight:500}
+    @media (max-width:760px){
+      .tg-layout{grid-template-columns:minmax(0,1fr);gap:18px}
+      .tg-stage{width:min(300px,74vw,46svh);max-width:300px}
+      .tg-panel{max-width:420px;margin:0 auto;width:100%}
+      .tg-header__inner{height:58px}
+      .tg-brand small{display:none}
+      .tg-nav{gap:12px;font-size:10px}
+      .tg-head{margin-bottom:16px}
+      .tg-main{padding-top:18px}
+      .tg-foot{padding:12px 0 16px}
+    }
+    @media (max-width:400px){
+      .tg-nav a:first-child{display:none}
+      .tg-pad button{min-height:46px}
+    }
+    @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms !important;animation-duration:.01ms !important}}
+  </style>
+</head>
+<body>
+  <header class="tg-header">
+    <div class="tg-shell tg-header__inner">
+      <a class="tg-brand" href="haavk.html" aria-label="HAAVK 企业档案">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 34 11v18L20 37 6 29V11Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 12v16M26 12v16M14 20h12" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>
+        <span>HAAVK<small>PRIVATE ARCADE</small></span>
+      </a>
+      <nav class="tg-nav" aria-label="游戏页导航">
+        <a href="haavk.html">← 返回 HAAVK</a>
+        <a href="console.html">返回控制台</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="tg-shell tg-main">
+    <div class="tg-head">
+      <div>
+        <p class="tg-eyebrow">Recreation / 娱乐 · 员工福利</p>
+        <h1 class="tg-title">HAAVK <em>方块</em></h1>
+      </div>
+      <p class="tg-lead">俄罗斯方块 · 七种方块 · 全程静音 · <b>断网可玩</b>。<br>本页为离线自包含页面，不加载任何外部字体、脚本、音频或 API。</p>
+    </div>
+
+    <div class="tg-layout">
+      <div class="tg-stage">
+        <canvas id="board" width="300" height="600" role="img" aria-label="俄罗斯方块游戏区域"></canvas>
+        <div class="tg-overlay" id="overlay">
+          <h2 id="ovTitle">HAAVK 方块</h2>
+          <p id="ovText">方向键移动 / ↑ 旋转 / 空格硬降<br>P 暂停 · R 重新开始</p>
+          <button class="tg-btn tg-btn--primary" id="ovBtn" type="button">开始游戏</button>
+        </div>
+      </div>
+
+      <aside class="tg-panel" aria-label="游戏信息与控制">
+        <div class="tg-stats">
+          <div class="tg-stat"><span>Score / 分数</span><b id="score">0</b></div>
+          <div class="tg-stat tg-stat--best"><span>Best / 最高分</span><b id="best">0</b></div>
+          <div class="tg-stat"><span>Level / 等级</span><b id="level">1</b></div>
+          <div class="tg-stat"><span>Lines / 消行</span><b id="lines">0</b></div>
+        </div>
+
+        <div class="tg-next">
+          <div class="tg-next__label">Next / 下一块<b>预览</b></div>
+          <canvas id="next" width="96" height="96" aria-label="下一块方块预览"></canvas>
+        </div>
+
+        <div class="tg-actions">
+          <button class="tg-btn tg-btn--primary" id="btnPause" type="button">开始游戏</button>
+          <button class="tg-btn" id="btnRestart" type="button">重新开始</button>
+        </div>
+
+        <div class="tg-pad" aria-label="触屏操作">
+          <button type="button" data-act="left" aria-label="左移"><span>←<small>左移</small></span></button>
+          <button type="button" data-act="rotate" aria-label="旋转"><span>↻<small>旋转</small></span></button>
+          <button type="button" data-act="right" aria-label="右移"><span>→<small>右移</small></span></button>
+          <button type="button" data-act="down" aria-label="软降"><span>↓<small>软降</small></span></button>
+          <button type="button" data-act="drop" aria-label="硬降"><span>⤓<small>硬降</small></span></button>
+        </div>
+
+        <p class="tg-keys"><b>键盘：</b>← → 移动 · ↑ 旋转 · ↓ 软降 · 空格 硬降<br><b>P</b> 暂停 · <b>R</b> 重新开始 · 最高分只保存在本机浏览器</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="tg-foot">
+    <div class="tg-shell tg-foot__inner">
+      <span>HAAVK × <b>4886（智鳖部落）</b> 合作呈现</span>
+      <span>HAAVK ARCADE · 非官方粉丝页面 · 无音频</span>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    "use strict";
+    var COLS = 10, ROWS = 20, BLOCK = 30;
+    var SHAPES = {
+      I: [[0,0,0,0],[1,1,1,1],[0,0,0,0],[0,0,0,0]],
+      O: [[1,1],[1,1]],
+      T: [[0,1,0],[1,1,1],[0,0,0]],
+      S: [[0,1,1],[1,1,0],[0,0,0]],
+      Z: [[1,1,0],[0,1,1],[0,0,0]],
+      J: [[1,0,0],[1,1,1],[0,0,0]],
+      L: [[0,0,1],[1,1,1],[0,0,0]]
+    };
+    var COLORS = { I:"#6bd4ff", O:"#dbe9ff", T:"#8b8cff", S:"#3fd0c9", Z:"#5f7cff", J:"#2f6bd8", L:"#9fd0ff" };
+    var TYPES = ["I","O","T","S","Z","J","L"];
+    var boardEl = document.getElementById("board"), ctx = boardEl.getContext("2d");
+    var nextEl = document.getElementById("next"), nctx = nextEl.getContext("2d");
+    var overlay = document.getElementById("overlay"), ovTitle = document.getElementById("ovTitle"), ovText = document.getElementById("ovText"), ovBtn = document.getElementById("ovBtn");
+    var scoreEl = document.getElementById("score"), bestEl = document.getElementById("best"), levelEl = document.getElementById("level"), linesEl = document.getElementById("lines");
+    var btnPause = document.getElementById("btnPause"), btnRestart = document.getElementById("btnRestart");
+    var BEST_KEY = "haavk_tetris_best";
+
+    function loadBest() { try { var v = parseInt(localStorage.getItem(BEST_KEY), 10); return isFinite(v) && v > 0 ? v : 0; } catch (e) { return 0; } }
+    function saveBest() { try { localStorage.setItem(BEST_KEY, String(best)); } catch (e) {} }
+
+    var board = createBoard(), bag = [], piece = null, nextType = null;
+    var state = "ready", score = 0, lines = 0, level = 1, best = loadBest();
+    var dropCounter = 0, dropInterval = 800, lastTime = 0;
+
+    function createBoard() {
+      var m = [];
+      for (var r = 0; r < ROWS; r++) { m.push(new Array(COLS).fill(null)); }
+      return m;
+    }
+    function cloneShape(shape) { return shape.map(function (row) { return row.slice(); }); }
+    function shuffleBag() {
+      var arr = TYPES.slice();
+      for (var i = arr.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = arr[i]; arr[i] = arr[j]; arr[j] = t; }
+      return arr;
+    }
+    var bag = shuffleBag();
+    function nextFromBag() { if (!bag.length) { bag = shuffleBag(); } return bag.pop(); }
+
+    function rotateMatrix(m, dir) {
+      var n = m.length, out = [];
+      for (var r = 0; r < n; r++) { out.push([]); for (var c = 0; c < n; c++) { out[r].push(dir > 0 ? m[n - 1 - c][r] : m[c][n - 1 - r]); } }
+      return out;
+    }
+    function collide(m, x, y) {
+      for (var r = 0; r < m.length; r++) {
+        for (var c = 0; c < m[r].length; c++) {
+          if (!m[r][c]) continue;
+          var nx = x + c, ny = y + r;
+          if (nx < 0 || nx >= COLS || ny >= ROWS) return true;
+          if (ny >= 0 && board[ny][nx]) return true;
+        }
+      }
+      return false;
+    }
+    function spawn() {
+      var type = nextType || nextFromBag();
+      nextType = nextFromBag();
+      var m = cloneShape(SHAPES[type]);
+      piece = { type: type, m: m, x: Math.floor((COLS - m[0].length) / 2), y: type === "I" ? -1 : 0 };
+      drawNext();
+      if (collide(piece.m, piece.x, piece.y)) { piece = null; endGame(); return false; }
+      return true;
+    }
+    function updateHud() {
+      scoreEl.textContent = String(score);
+      bestEl.textContent = String(best);
+      levelEl.textContent = String(level);
+      linesEl.textContent = String(lines);
+    }
+    function showOverlay(title, text, btn) {
+      ovTitle.textContent = title; ovText.innerHTML = text; ovBtn.textContent = btn;
+      overlay.hidden = false;
+    }
+    function hideOverlay() { overlay.hidden = true; }
+    function setPauseLabel() {
+      if (state === "playing") { btnPause.textContent = "暂停"; }
+      else if (state === "paused") { btnPause.textContent = "继续"; }
+      else if (state === "over") { btnPause.textContent = "再来一局"; }
+      else { btnPause.textContent = "开始游戏"; }
+    }
+    function startGame() {
+      board = createBoard(); bag = shuffleBag(); nextType = null; piece = null;
+      score = 0; lines = 0; level = 1; dropInterval = 800; dropCounter = 0; lastTime = 0;
+      state = "playing"; hideOverlay();
+      spawn(); updateHud(); setPauseLabel(); draw();
+    }
+    function endGame() {
+      state = "over";
+      if (score > best) { best = score; saveBest(); }
+      updateHud(); setPauseLabel();
+      showOverlay("游戏结束", "得分 <b>" + score + "</b> · 最高 <b>" + best + "</b><br>按 R 或点击下方按钮再来一局", "再来一局");
+      draw();
+    }
+    function togglePause() {
+      if (state === "playing") {
+        state = "paused"; setPauseLabel();
+        showOverlay("已暂停", "按 P 或点击按钮继续<br>当前得分 <b>" + score + "</b>", "继续游戏");
+      } else if (state === "paused") {
+        state = "playing"; lastTime = 0; dropCounter = 0; setPauseLabel(); hideOverlay();
+      } else {
+        startGame();
+      }
+    }
+    function move(dx) {
+      if (state !== "playing" || !piece) return;
+      if (!collide(piece.m, piece.x + dx, piece.y)) { piece.x += dx; draw(); }
+    }
+    function rotatePiece() {
+      if (state !== "playing" || !piece) return;
+      var m = rotateMatrix(piece.m, 1);
+      var kicks = [0, -1, 1, -2, 2];
+      for (var i = 0; i < kicks.length; i++) {
+        if (!collide(m, piece.x + kicks[i], piece.y)) { piece.m = m; piece.x += kicks[i]; draw(); return; }
+      }
+      if (!collide(m, piece.x, piece.y - 1)) { piece.m = m; piece.y -= 1; draw(); }
+    }
+    function clearLines() {
+      var cleared = 0;
+      for (var r = ROWS - 1; r >= 0; r--) {
+        var full = true;
+        for (var c = 0; c < COLS; c++) { if (!board[r][c]) { full = false; break; } }
+        if (full) {
+          board.splice(r, 1); board.unshift(new Array(COLS).fill(null)); cleared++; r++;
+        }
+      }
+      if (cleared > 0) {
+        var points = [0, 100, 300, 500, 800];
+        score += points[cleared] * level;
+        lines += cleared;
+        level = Math.floor(lines / 10) + 1;
+        dropInterval = Math.max(100, 800 - (level - 1) * 70);
+        updateHud();
+      }
+    }
+    function lockPiece() {
+      if (!piece) return;
+      for (var r = 0; r < piece.m.length; r++) {
+        for (var c = 0; c < piece.m[r].length; c++) {
+          if (!piece.m[r][c]) continue;
+          var ny = piece.y + r;
+          if (ny >= 0 && ny < ROWS && piece.x + c >= 0 && piece.x + c < COLS) { board[ny][piece.x + c] = piece.type; }
+        }
+      }
+      piece = null; clearLines(); updateHud();
+      spawn(); draw();
+    }
+    function softDrop() {
+      if (state !== "playing" || !piece) return;
+      if (!collide(piece.m, piece.x, piece.y + 1)) { piece.y += 1; score += 1; dropCounter = 0; updateHud(); draw(); }
+      else { lockPiece(); }
+    }
+    function hardDrop() {
+      if (state !== "playing" || !piece) return;
+      var d = 0;
+      while (!collide(piece.m, piece.x, piece.y + 1)) { piece.y += 1; d++; }
+      score += d * 2; updateHud(); lockPiece(); draw();
+    }
+    function drawCell(context, x, y, size, color, alpha) {
+      context.globalAlpha = alpha === undefined ? 1 : alpha;
+      context.fillStyle = color;
+      context.fillRect(x + 1, y + 1, size - 2, size - 2);
+      context.fillStyle = "rgba(255,255,255,.22)";
+      context.fillRect(x + 1, y + 1, size - 2, 3);
+      context.fillStyle = "rgba(0,0,0,.22)";
+      context.fillRect(x + 1, y + size - 4, size - 2, 3);
+      context.strokeStyle = "rgba(4,14,26,.55)";
+      context.lineWidth = 1;
+      context.strokeRect(x + 1.5, y + 1.5, size - 3, size - 3);
+      context.globalAlpha = 1;
+    }
+    function draw() {
+      ctx.fillStyle = "#04101f"; ctx.fillRect(0, 0, 300, 600);
+      ctx.strokeStyle = "rgba(125,163,222,.09)"; ctx.lineWidth = 1;
+      for (var i = 1; i < COLS; i++) { ctx.beginPath(); ctx.moveTo(i * BLOCK + .5, 0); ctx.lineTo(i * BLOCK + .5, 600); ctx.stroke(); }
+      for (var j = 1; j < ROWS; j++) { ctx.beginPath(); ctx.moveTo(0, j * BLOCK + .5); ctx.lineTo(300, j * BLOCK + .5); ctx.stroke(); }
+      for (var r = 0; r < ROWS; r++) {
+        for (var c = 0; c < COLS; c++) {
+          if (board[r][c]) { drawCell(ctx, c * BLOCK, r * BLOCK, BLOCK, COLORS[board[r][c]]); }
+        }
+      }
+      if (piece && state !== "over") {
+        var ghostY = piece.y;
+        while (!collide(piece.m, piece.x, ghostY + 1)) { ghostY++; }
+        if (ghostY !== piece.y) {
+          for (var gr = 0; gr < piece.m.length; gr++) {
+            for (var gc = 0; gc < piece.m[gr].length; gc++) {
+              if (piece.m[gr][gc] && piece.y + gr + (ghostY - piece.y) >= 0) {
+                ctx.strokeStyle = "rgba(138,182,255,.34)"; ctx.lineWidth = 1;
+                ctx.strokeRect((piece.x + gc) * BLOCK + 3, (ghostY + gr) * BLOCK + 3, BLOCK - 6, BLOCK - 6);
+              }
+            }
+          }
+        }
+        for (var pr = 0; pr < piece.m.length; pr++) {
+          for (var pc = 0; pc < piece.m[pr].length; pc++) {
+            if (!piece.m[pr][pc]) continue;
+            var py = piece.y + pr, px = piece.x + pc;
+            if (py >= 0) { drawCell(ctx, px * BLOCK, py * BLOCK, BLOCK, COLORS[piece.type]); }
+          }
+        }
+      }
+    }
+    function drawNext() {
+      nctx.fillStyle = "#04101f"; nctx.fillRect(0, 0, 96, 96);
+      if (!nextType) return;
+      var m = SHAPES[nextType], size = 20;
+      var minR = 9, maxR = -1, minC = 9, maxC = -1;
+      for (var r = 0; r < m.length; r++) {
+        for (var c = 0; c < m[r].length; c++) {
+          if (!m[r][c]) continue;
+          if (r < minR) minR = r; if (r > maxR) maxR = r;
+          if (c < minC) minC = c; if (c > maxC) maxC = c;
+        }
+      }
+      var w = (maxC - minC + 1) * size, h = (maxR - minR + 1) * size;
+      var ox = Math.floor((96 - w) / 2), oy = Math.floor((96 - h) / 2);
+      for (var rr = minR; rr <= maxR; rr++) {
+        for (var cc = minC; cc <= maxC; cc++) {
+          if (m[rr][cc]) drawCell(nctx, ox + (cc - minC) * size, oy + (rr - minR) * size, size, COLORS[nextType]);
+        }
+      }
+    }
+    function loop(time) {
+      if (state === "playing") {
+        if (!lastTime) lastTime = time;
+        var delta = time - lastTime; lastTime = time;
+        dropCounter += delta;
+        if (dropCounter > dropInterval) {
+          dropCounter = 0;
+          if (piece) {
+            if (!collide(piece.m, piece.x, piece.y + 1)) { piece.y += 1; } else { lockPiece(); }
+          }
+        }
+      }
+      draw();
+      requestAnimationFrame(loop);
+    }
+    document.addEventListener("keydown", function (e) {
+      var k = e.key;
+      if (k === "ArrowLeft" || k === "ArrowRight" || k === "ArrowDown" || k === "ArrowUp" || k === " " || k === "Spacebar") {
+        if (document.activeElement && document.activeElement.tagName === "BUTTON") { document.activeElement.blur(); }
+        e.preventDefault();
+      }
+      if (k === "ArrowLeft") { move(-1); }
+      else if (k === "ArrowRight") { move(1); }
+      else if (k === "ArrowDown") { softDrop(); }
+      else if (k === "ArrowUp") { rotatePiece(); }
+      else if (k === " " || k === "Spacebar") { if (state === "playing") { hardDrop(); } else if (state === "ready" || state === "over") { startGame(); } }
+      else if (k === "p" || k === "P") { togglePause(); }
+      else if (k === "r" || k === "R") { startGame(); }
+      else if (k === "Enter" && state !== "playing") { startGame(); }
+    });
+    ovBtn.addEventListener("click", function () { if (state === "paused") { togglePause(); } else { startGame(); } });
+    btnPause.addEventListener("click", function () { togglePause(); btnPause.blur(); });
+    btnRestart.addEventListener("click", function () { startGame(); btnRestart.blur(); });
+    var padBtns = document.querySelectorAll(".tg-pad button");
+    for (var b = 0; b < padBtns.length; b++) {
+      (function (btn) {
+        btn.addEventListener("click", function (e) {
+          e.preventDefault();
+          var act = btn.getAttribute("data-act");
+          if (state !== "playing") { if (act === "drop" || act === "rotate") return; return; }
+          if (act === "left") move(-1);
+          else if (act === "right") move(1);
+          else if (act === "rotate") rotatePiece();
+          else if (act === "down") softDrop();
+          else if (act === "drop") hardDrop();
+        });
+      })(padBtns[b]);
+    }
+    bestEl.textContent = String(best);
+    updateHud();
+    showOverlay("HAAVK 方块", "方向键移动 / ↑ 旋转 / 空格硬降<br>P 暂停 · R 重新开始", "开始游戏");
+    setPauseLabel();
+    draw();
+    requestAnimationFrame(loop);
+  })();
+  </script>
+</body>
+</html>
