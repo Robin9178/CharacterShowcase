@@ -74,3 +74,12 @@ python -m http.server 8000
 - 功能：七种方块、旋转/踢墙、左右移动、软降/硬降、消行计分、等级与速度递增、暂停/重新开始、游戏结束、下一块预览；键盘与移动端触屏按钮。
 - 离线：内联 CSS/JS，无外部 CDN、字体、图片、API 或音频；最高分仅保存在本机 `localStorage`。
 - 访问：沿用控制台 `sessionStorage` 解锁守卫；未解锁直接访问会跳回 `index.html`；`noindex`。
+
+
+### 2026-12-30 HAAVK 蓝白主题与军需页
+
+- 新增 `assets/css/haavk-blue.css`：HAAVK 体系蓝白主题（主蓝 #2362af，深蓝 Hero/页脚，白色内容区块），在 haavk/employees/equipment 页加载；game-tetris 内联同步蓝白覆盖。
+- 新增 `assets/images/haavk-mark.svg`：统一站内 HAAVK 标识，用于 haavk、employees、equipment、game-tetris 与 console 的 HAAVK 卡片（官方 Logo 文件未取得，待站主确认）。
+- 新增 `equipment.html`（HAAVK 军需）：6 个分类标签、2 件已核实装备（Hvk-2 防弹衣、H09 防暴头盔，来源 GameGrids）、哈夫币游戏内标价、演示购买按钮（不接支付）。
+- `haavk.html`：新增模块总览（10 个可点击入口）、哈夫克高层（德穆兰、哈德森，F-33/F-34）、蓝白化改造、统一标识。
+- `sources.html`：补充 F-33–F-36，补充事实总数 36 条。

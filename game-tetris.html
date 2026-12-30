@@ -85,17 +85,51 @@
       .tg-pad button{min-height:46px}
     }
     @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms !important;animation-duration:.01ms !important}}
+
+    /* tg-blue-theme */
+    .tg-brand img { width: 26px; height: 26px; flex: none; }
+    body { background: radial-gradient(900px 600px at 82% -10%, rgba(77,141,255,.14), transparent 62%), linear-gradient(180deg, #f5f9fe 0%, #eaf2fb 50%, #f7faff 100%) !important; color: #0a2542 !important; }
+    body::before { background-image: linear-gradient(rgba(35,98,175,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(35,98,175,.05) 1px, transparent 1px) !important; }
+    body::after { display: none !important; }
+    .tg-header { background: rgba(255,255,255,.95) !important; border-bottom: 1px solid #d3e2f2 !important; }
+    .tg-brand, .tg-nav a { color: #0a2542 !important; }
+    .tg-brand small { color: #5d7892 !important; }
+    .tg-nav a:hover { color: #2362af !important; border-color: #2362af !important; }
+    .tg-eyebrow { color: #2362af !important; }
+    .tg-title { color: #0a2542 !important; }
+    .tg-title em { color: #2362af !important; }
+    .tg-lead { color: #2b4661 !important; }
+    .tg-lead b { color: #2362af !important; }
+    .tg-stat { background: #fff !important; border-color: #d4e2f1 !important; }
+    .tg-stat span { color: #5d7892 !important; }
+    .tg-stat b { color: #0a2542 !important; }
+    .tg-stat--best b { color: #2362af !important; }
+    .tg-next { background: #fff !important; border-color: #d4e2f1 !important; }
+    .tg-next__label { color: #5d7892 !important; }
+    .tg-next__label b { color: #0a2542 !important; }
+    #next { border-color: #c5d9ef !important; }
+    .tg-keys { color: #5d7892 !important; border-color: #d4e2f1 !important; }
+    .tg-keys b { color: #0a2542 !important; }
+    .tg-pad button { background: #fff !important; border-color: #c5d9ef !important; color: #174c8f !important; }
+    .tg-pad button small { color: #5d7892 !important; }
+    .tg-btn { background: #fff !important; color: #174c8f !important; border-color: #2362af !important; }
+    .tg-btn--primary { background: #2362af !important; color: #fff !important; border-color: #2362af !important; }
+    .tg-foot { border-color: #d3e2f2 !important; }
+    .tg-foot__inner { color: #5d7892 !important; }
+    .tg-foot__inner b { color: #2362af !important; }
+
   </style>
 </head>
 <body>
   <header class="tg-header">
     <div class="tg-shell tg-header__inner">
       <a class="tg-brand" href="haavk.html" aria-label="HAAVK 企业档案">
-        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 34 11v18L20 37 6 29V11Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 12v16M26 12v16M14 20h12" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>
+        <img src="assets/images/haavk-mark.svg" alt="" width="26" height="26" style="width:26px;height:26px;display:block;flex:none">
         <span>HAAVK<small>PRIVATE ARCADE</small></span>
       </a>
       <nav class="tg-nav" aria-label="游戏页导航">
         <a href="haavk.html">← 返回 HAAVK</a>
+        <a href="equipment.html">军需</a>
         <a href="console.html">返回控制台</a>
       </nav>
     </div>

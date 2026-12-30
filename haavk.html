@@ -10,6 +10,7 @@
   <script>try{if(sessionStorage.getItem("robin_console_unlocked")!=="1"){window.location.replace("index.html");}}catch(e){window.location.replace("index.html");}</script>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/haavk.css">
+  <link rel="stylesheet" href="assets/css/haavk-blue.css">
 </head>
 <body class="haavk-page" data-theme="haavk">
   <a class="hk-skip" href="#main">跳到主要内容</a>
@@ -17,18 +18,19 @@
   <header class="hk-header">
     <div class="hk-shell hk-header__inner">
       <a class="hk-brand" href="haavk.html" aria-label="HAAVK 哈夫克集团首页">
-        <svg class="hk-brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 2 29 9.5v13L16 30 3 22.5v-13L16 2Z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M11 21V11h2.2v3.7h5.6V11H21v10h-2.2v-4.1h-5.6V21H11Z" fill="currentColor"/></svg>
+        <img class="hk-brand__mark" src="assets/images/haavk-mark.svg" alt="" width="30" height="30">
         <span class="hk-brand__name">HAAVK</span>
         <span class="hk-brand__sub">哈夫克集团</span>
       </a>
       <button class="hk-nav-toggle" type="button" aria-label="打开导航" aria-controls="hk-nav" aria-expanded="false"><span></span><span></span><span></span></button>
       <nav class="hk-nav" id="hk-nav" aria-label="HAAVK 页面导航">
-        <a href="#about">企业概览</a>
+        <a href="#about">概览</a>
         <a href="#relink">Relink</a>
+        <a href="#executives">高层</a>
+        <a href="equipment.html">军需</a>
         <a href="#metrics">数据</a>
         <a href="#crew">优秀员工</a>
         <a href="game-tetris.html">方块</a>
-        <a href="employees.html">员工档案</a>
         <a class="hk-nav__back" href="console.html">← 返回控制台</a>
       </nav>
     </div>
@@ -96,6 +98,28 @@
         <div class="hk-strip__cell"><span>Relink</span><b>2035 <small>Milestone</small></b></div>
       </div>
     </div>
+
+    
+    <!-- MODULE HUB -->
+    <section class="hk-hub" aria-labelledby="hk-hub-title">
+      <div class="hk-shell">
+        <p class="hk-eyebrow">00 / MODULES · 模块总览</p>
+        <h2 class="hk-title" id="hk-hub-title" style="margin:8px 0 8px">从这里，进入<em>哈夫克</em>。</h2>
+        <p class="hk-lead" style="max-width:48em">十个入口，覆盖企业档案、脑机、高层、员工、装备、方块与数据。除企业与设定资料外，其余模块为内部演示与娱乐内容。</p>
+        <div class="hk-hub__grid">
+          <a class="hk-hub-card" href="#about"><span class="hk-hub-card__no">01 / PROFILE</span><span class="hk-hub-card__name">企业概览</span><span class="hk-hub-card__note">集团、愿景与创始人 →</span></a>
+          <a class="hk-hub-card" href="#relink"><span class="hk-hub-card__no">02 / RELINK</span><span class="hk-hub-card__name">Relink 脑机</span><span class="hk-hub-card__note">技术、专利与案例 →</span></a>
+          <a class="hk-hub-card" href="#executives"><span class="hk-hub-card__no">03 / EXECUTIVES</span><span class="hk-hub-card__name">哈夫克高层</span><span class="hk-hub-card__note">德穆兰 · 哈德森 →</span></a>
+          <a class="hk-hub-card" href="employees.html"><span class="hk-hub-card__no">04 / EMPLOYEES</span><span class="hk-hub-card__name">年度优秀员工</span><span class="hk-hub-card__note">知更鸟 · 狗鳖 →</span></a>
+          <a class="hk-hub-card hk-hub-card--blue" href="equipment.html"><span class="hk-hub-card__no">05 / QUARTERMASTER</span><span class="hk-hub-card__name">装备购买</span><span class="hk-hub-card__note">HAAVK 军需 · 哈夫币标价 →</span></a>
+          <a class="hk-hub-card" href="game-tetris.html"><span class="hk-hub-card__no">06 / ARCADE</span><span class="hk-hub-card__name">俄罗斯方块</span><span class="hk-hub-card__note">断网可玩 · 全程静音 →</span></a>
+          <a class="hk-hub-card" href="#metrics"><span class="hk-hub-card__no">07 / DATA BOARD</span><span class="hk-hub-card__name">数据看板</span><span class="hk-hub-card__note">展示用设定 →</span></a>
+          <a class="hk-hub-card" href="#facilities"><span class="hk-hub-card__no">08 / FACILITIES</span><span class="hk-hub-card__name">业务与设施</span><span class="hk-hub-card__note">巴克什 · 大坝 · 航天城 →</span></a>
+          <a class="hk-hub-card" href="#about"><span class="hk-hub-card__no">09 / 4886</span><span class="hk-hub-card__name">合作标识</span><span class="hk-hub-card__note">HAAVK × 4886（智鳖部落） →</span></a>
+          <a class="hk-hub-card" href="console.html"><span class="hk-hub-card__no">10 / CONSOLE</span><span class="hk-hub-card__name">返回控制台</span><span class="hk-hub-card__note">← 回到 ROBIN 控制台</span></a>
+        </div>
+      </div>
+    </section>
 
     <!-- ABOUT -->
     <section class="hk-section" id="about" aria-labelledby="hk-about-title">
@@ -237,7 +261,49 @@
     </section>
 
     <!-- METRICS -->
-    <section class="hk-section hk-section--line" id="metrics" aria-labelledby="hk-metrics-title">
+    <!-- EXECUTIVES -->
+    <section class="hk-section hk-exec" id="executives" aria-labelledby="hk-exec-title">
+      <div class="hk-shell">
+        <div class="hk-section__head hk-reveal">
+          <div>
+            <p class="hk-eyebrow">04 / EXECUTIVES · 哈夫克高层</p>
+            <h2 class="hk-title" id="hk-exec-title">集团的两条<em>权力线</em>。</h2>
+          </div>
+          <p class="hk-lead">哈夫克高层与年度优秀员工分开收录。这里只记两位在《三角洲行动》中拥有公开资料的原装管理层：全球安全总监德穆兰，与效能部部长哈德森。</p>
+        </div>
+        <div class="hk-exec__grid">
+          <article class="hk-exec-card hk-reveal" aria-labelledby="exec-demoulins">
+            <div class="hk-exec-card__top">
+              <span class="hk-exec-card__seal" aria-hidden="true">德</span>
+              <div><span class="hk-exec-card__idx">EXECUTIVE / 01</span><h3 id="exec-demoulins">阿娜伊斯·德穆兰</h3><span class="hk-exec-card__en">Anaïs Desmoulins</span></div>
+            </div>
+            <div class="hk-exec-card__role"><span>全球安全总监</span><span>全球安全部</span><span>哈夫克集团</span></div>
+            <dl class="hk-exec-card__dl">
+              <div><dt>档案</dt><dd>前战斗机飞行员与宇航员，现负责哈夫克全球安全事务。在航天基地以「安全总监」首领身份登场，也是「极星守望」玩法的关键角色。</dd></div>
+              <div><dt>与集团</dt><dd>由创始人雅各布·哈夫克聘为哈夫克集团全球安全总监，执掌集团安全体系；其脑机频段与行为模式是「极星守望」剧情的切入点。</dd></div>
+              <div><dt>剧情要点</dt><dd>在「极星守望」中，航天基地事故、AZ-3 危机与哈德森的「加速计划」共同把她推向事业与家庭的双重危机。</dd></div>
+            </dl>
+            <p class="hk-exec-card__src">来源：<a href="sources.html#fact-33">F-33</a> · 百度百科、Garena 官方活动页、PlayDeltaForce 官方说明（访问 2026-12-30）</p>
+          </article>
+          <article class="hk-exec-card hk-reveal" aria-labelledby="exec-hudson">
+            <div class="hk-exec-card__top">
+              <span class="hk-exec-card__seal" aria-hidden="true">哈</span>
+              <div><span class="hk-exec-card__idx">EXECUTIVE / 02</span><h3 id="exec-hudson">阿隆索·哈德森</h3><span class="hk-exec-card__en">Alonso Hudson</span></div>
+            </div>
+            <div class="hk-exec-card__role"><span>效能部部长</span><span>效能部</span><span>哈夫克集团</span></div>
+            <dl class="hk-exec-card__dl">
+              <div><dt>档案</dt><dd>哈夫克效能部部长，玩家俗称「公子哥」。精明、野心勃勃，习惯用效率与结果衡量一切。</dd></div>
+              <div><dt>与集团</dt><dd>在 S8 赛季随航天基地 2.0 上线，作为航天基地新增的首领级敌人出现；仅在机密局或绝密局对局后期、西区码头区域刷新，并触发全图专属语音播报。</dd></div>
+              <div><dt>剧情要点</dt><dd>推行「加速计划」，试图取代德穆兰对航天基地的控制权；在「极星守望」相关剧情中，他被官方活动页点名为「藐视规则的致命加速」。</dd></div>
+            </dl>
+            <p class="hk-exec-card__src">来源：<a href="sources.html#fact-34">F-34</a> · 百度百科、17173 报道、Garena 官方活动页（访问 2026-12-30）</p>
+          </article>
+        </div>
+        <p class="hk-exec__missing">两位高层的角色立绘尚未取得可靠来源文件，本页先不配图，已列入缺项清单；文字档案均已标注来源。</p>
+      </div>
+    </section>
+
+<section class="hk-section hk-section--line" id="metrics" aria-labelledby="hk-metrics-title">
       <div class="hk-shell">
         <div class="hk-section__head hk-reveal">
           <div>
@@ -350,22 +416,25 @@
         </div>
       </div>
     </section>
-    <section class="hk-section" id="arcade" aria-labelledby="hk-arcade-title" style="padding-top:clamp(56px,8vw,104px);padding-bottom:clamp(64px,9vw,116px);border-top:1px solid rgba(125,163,222,.16)">
-      <div class="hk-shell" style="max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(24px,5vw,64px);align-items:center">
-        <div>
-          <p style="margin:0 0 14px;display:flex;align-items:center;gap:12px;font-family:ui-monospace,Consolas,monospace;font-size:10px;letter-spacing:.24em;color:#8ab6ff">06 / RECREATION · 鳖鳖信息课专用</p>
-          <h2 id="hk-arcade-title" style="margin:0;font-family:'Noto Serif SC','Source Han Serif SC','Songti SC',Georgia,serif;font-weight:500;font-size:clamp(2rem,4.4vw,3.6rem);line-height:1.12;letter-spacing:.02em;color:#fff">鳖鳖信息课<br>学校专用<span style="color:#8ab6ff">断网小游戏</span>。</h2>
-          <p style="margin:22px 0 0;max-width:34em;color:#a3b6cf;font-size:14px;line-height:1.9"><strong style="color:#fff;font-weight:600">4886 牛逼 · mk4 牛逼。</strong>七种方块、全程静音，断网也能玩；最高分只保存在本机浏览器，不上传、不联网。</p>
+    
+    <!-- ARCADE -->
+    <section class="hk-section" id="arcade" aria-labelledby="hk-arcade-title">
+      <div class="hk-shell">
+        <div class="hk-section__head hk-reveal">
+          <div>
+            <p class="hk-eyebrow">07 / RECREATION · 鳖鳖信息课专用</p>
+            <h2 class="hk-title" id="hk-arcade-title">鳖鳖信息课<br>学校专用<em>断网小游戏</em>。</h2>
+          </div>
+          <p class="hk-lead"><strong style="color:#2362af">4886 牛逼 · mk4 牛逼。</strong>七种方块、全程静音，断网也能玩；最高分只保存在本机浏览器，不上传、不联网。员工福利模块，也是控制台里的一块安静屏幕。</p>
         </div>
-        <div style="position:relative;border:1px solid rgba(125,163,222,.34);background:linear-gradient(155deg,rgba(18,48,79,.88),rgba(7,19,35,.92));padding:clamp(22px,3vw,34px);border-radius:3px;box-shadow:0 30px 70px -42px rgba(77,141,255,.55)">
-          <span style="display:inline-flex;align-items:center;gap:8px;font-family:ui-monospace,Consolas,monospace;font-size:9.5px;letter-spacing:.2em;color:#8ab6ff">HAAVK × 4886（智鳖部落）</span>
-          <h3 style="margin:10px 0 4px;font-family:'Noto Serif SC','Source Han Serif SC','Songti SC',Georgia,serif;font-weight:500;font-size:2rem;letter-spacing:.02em;color:#fff">HAAVK 方块</h3>
-          <p style="margin:0 0 6px;font-family:ui-monospace,Consolas,monospace;font-size:10px;letter-spacing:.16em;color:#6f88a6">TETRIS · OFFLINE · SILENT</p>
-          <p style="margin:14px 0 22px;color:#a3b6cf;font-size:13.5px;line-height:1.85">鳖鳖信息课学校专用断网小游戏。七种方块 · 软降硬降 · 消行升级 · 下一块预览；全程静音，断网可玩。</p>
-          <a class="hk-btn hk-btn--primary" href="game-tetris.html">进入 HAAVK 方块 <span class="arrow" aria-hidden="true">→</span></a>
+        <div class="hk-hub__grid">
+          <a class="hk-hub-card hk-hub-card--blue" href="game-tetris.html"><span class="hk-hub-card__no">ARCADE / 01</span><span class="hk-hub-card__name">HAAVK 方块</span><span class="hk-hub-card__note">进入俄罗斯方块 · 离线静音 →</span></a>
+          <a class="hk-hub-card" href="equipment.html"><span class="hk-hub-card__no">QUARTERMASTER / 02</span><span class="hk-hub-card__name">HAAVK 军需</span><span class="hk-hub-card__note">装备购买 · 哈夫币标价 →</span></a>
+          <a class="hk-hub-card" href="employees.html"><span class="hk-hub-card__no">EMPLOYEES / 03</span><span class="hk-hub-card__name">年度优秀员工</span><span class="hk-hub-card__note">知更鸟 · 狗鳖 →</span></a>
         </div>
       </div>
     </section>
+
 
   </main>
 
@@ -373,7 +442,7 @@
     <div class="hk-shell">
       <div class="hk-footer__top">
         <div>
-          <div class="hk-footer__brand">HAAVK<small>Haavk Corporation · Corporate Archive</small></div>
+          <div class="hk-footer__brand"><img src="assets/images/haavk-mark.svg" alt="" width="34" height="34"> HAAVK<small>Haavk Corporation · Corporate Archive</small></div>
           <p class="hk-footer__coop">HAAVK × 4886（智鳖部落）</p>
           <p class="hk-note" style="margin-top:14px;max-width:46em;">本页为《三角洲行动》世界观设定资料的编辑整理，用于控制台内部展示。企业设定与角色相关内容版权归原权利方所有；页面整理、文案编排与视觉样式由站主制作，HAAVK × 4886（智鳖部落）合作呈现。</p>
         </div>

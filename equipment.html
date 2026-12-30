@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HAAVK 军需 · 装备购买 | 哈夫克集团</title>
+  <meta name="description" content="HAAVK 军需 · 哈夫克集团装备购买界面（非官方粉丝站）：防弹衣、头盔等装备条目、游戏内哈夫币标价与购买演示。">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="theme-color" content="#12304f">
+  <script>try{if(sessionStorage.getItem("robin_console_unlocked")!=="1"){window.location.replace("index.html");}}catch(e){window.location.replace("index.html");}</script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/haavk.css">
+  <link rel="stylesheet" href="assets/css/haavk-blue.css">
+</head>
+<body class="haavk-page" data-theme="haavk">
+  <a class="hk-skip" href="#main">跳到主要内容</a>
+
+  <header class="hk-header">
+    <div class="hk-shell hk-header__inner">
+      <a class="hk-brand" href="haavk.html" aria-label="HAAVK 哈夫克集团企业档案">
+        <img class="hk-brand__mark" src="assets/images/haavk-mark.svg" alt="" width="30" height="30">
+        <span class="hk-brand__name">HAAVK</span>
+        <span class="hk-brand__sub">军需 · 装备购买</span>
+      </a>
+      <button class="hk-nav-toggle" type="button" aria-label="打开导航" aria-controls="hk-nav" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="hk-nav" id="hk-nav" aria-label="HAAVK 页面导航">
+        <a href="haavk.html">企业档案</a>
+        <a href="haavk.html#executives">高层</a>
+        <a href="employees.html">优秀员工</a>
+        <a href="equipment.html" aria-current="page">军需</a>
+        <a href="game-tetris.html">方块</a>
+        <a class="hk-nav__back" href="console.html">← 返回控制台</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="shop-main">
+    <!-- HERO -->
+    <section class="shop-hero" aria-labelledby="shop-title">
+      <div class="shop-shell shop-hero__grid">
+        <div>
+          <p class="hk-eyebrow" style="color:#9fc4ff!important">HAAVK QUARTERMASTER · 军需处</p>
+          <h1 id="shop-title">HAAVK 军需<br><em>装备购买</em></h1>
+          <p>哈夫克军需处的装备展示与购买演示。每件条目只写公开资料可核实的名称、类别、重量、耐久与游戏内哈夫币标价；没有可靠来源的装备与价格，不在本页列出。</p>
+          <p style="margin-top:10px;font-family:var(--hk-mono);font-size:11px;letter-spacing:.1em;color:#9fc4ff">非官方粉丝站 · HAAVK × 4886（智鳖部落）合作呈现</p>
+          <div class="hk-actions" style="margin-top:22px">
+            <a class="hk-btn hk-btn--primary" href="haavk.html">← 返回企业档案</a>
+            <a class="hk-btn hk-btn--ghost" href="game-tetris.html">HAAVK 方块 <span aria-hidden="true">→</span></a>
+            <a class="hk-btn hk-btn--quiet" href="console.html">返回控制台</a>
+          </div>
+        </div>
+        <div class="shop-hero__meta" aria-label="军需处状态">
+          <div><span>CHANNEL</span><b>哈夫克军需处</b></div>
+          <div><span>CURRENCY</span><b>哈夫币（游戏内）</b></div>
+          <div><span>CATALOG</span><b>6 个分类 · 2 件已核实</b></div>
+          <div><span>PAYMENT</span><b>演示按钮 · 不接支付</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="shop-shell" style="padding-top:24px" aria-label="装备列表">
+      <div class="shop-bar">
+        <div class="shop-bar__tabs" role="tablist" aria-label="装备分类">
+          <button class="shop-tab" type="button" role="tab" aria-selected="true" data-filter="all">全部</button>
+          <button class="shop-tab" type="button" role="tab" aria-selected="false" data-filter="weapon">武器 / 枪械</button>
+          <button class="shop-tab" type="button" role="tab" aria-selected="false" data-filter="armor">护甲 / 防弹衣</button>
+          <button class="shop-tab" type="button" role="tab" aria-selected="false" data-filter="helmet">头盔</button>
+          <button class="shop-tab" type="button" role="tab" aria-selected="false" data-filter="ammo">弹药</button>
+          <button class="shop-tab" type="button" role="tab" aria-selected="false" data-filter="attachment">配件</button>
+          <button class="shop-tab" type="button" role="tab" aria-selected="false" data-filter="consumable">消耗品 / 医疗物资</button>
+        </div>
+        <div class="shop-cart" aria-live="polite"><span>军需单</span><b id="cart-count">0</b></div>
+      </div>
+
+      <p class="shop-note"><strong>标价说明：</strong>本页价格均为<strong>游戏内标价，实际价格可能有浮动</strong>；单位为哈夫币（◈）。页面不接入真实支付，购买按钮只作交互演示，不会产生订单，也不会收集任何信息。</p>
+
+      <div class="shop-grid" id="shop-grid">
+        <!-- Hvk-2 -->
+        <article class="shop-card" data-cat="armor" data-item="hvk-2">
+          <div class="shop-card__top"><span class="shop-card__cat">护甲 / 防弹衣</span><span>ARMOR · 01</span></div>
+          <div class="shop-card__body">
+            <h2 class="shop-card__name">Hvk-2 防弹衣</h2>
+            <p class="shop-card__en">HVK-2 BODY ARMOR</p>
+            <dl class="shop-card__specs">
+              <div><dt>耐久</dt><dd>115</dd></div>
+              <div><dt>重量</dt><dd>10.33 kg</dd></div>
+              <div><dt>类别</dt><dd>护甲 / 防弹衣</dd></div>
+            </dl>
+            <div class="shop-card__price"><b>◈ 289,000</b><span>哈夫币</span><small>游戏内标价，实际价格可能有浮动</small></div>
+            <button class="shop-buy" type="button" data-buy="hvk-2">加入军需单</button>
+            <p class="shop-card__src">价格 / 数值来源：<a href="sources.html#fact-35">F-36 · GameGrids 装备数据</a></p>
+          </div>
+        </article>
+
+        <!-- H09 -->
+        <article class="shop-card" data-cat="helmet" data-item="h09">
+          <div class="shop-card__top"><span class="shop-card__cat">头盔</span><span>HELMET · 01</span></div>
+          <div class="shop-card__body">
+            <h2 class="shop-card__name">H09 防暴头盔</h2>
+            <p class="shop-card__en">H09 RIOT HELMET</p>
+            <dl class="shop-card__specs">
+              <div><dt>耐久</dt><dd>45</dd></div>
+              <div><dt>重量</dt><dd>2.3 kg</dd></div>
+              <div><dt>类别</dt><dd>头盔</dd></div>
+            </dl>
+            <div class="shop-card__price"><b>◈ 269,000</b><span>哈夫币</span><small>游戏内标价，实际价格可能有浮动</small></div>
+            <button class="shop-buy" type="button" data-buy="h09">加入军需单</button>
+            <p class="shop-card__src">价格 / 数值来源：<a href="sources.html#fact-36">F-35 · GameGrids 装备数据</a></p>
+          </div>
+        </article>
+      </div>
+
+      <div class="shop-empty" id="shop-empty" hidden>
+        <strong>该分类暂无已核实条目</strong>
+        缺少可靠来源或游戏内标价的装备，不在本页补写。可先查看已收录的 <button class="shop-tab" type="button" data-jump="armor" style="min-height:30px;padding:0 10px">护甲 / 防弹衣</button> 与 <button class="shop-tab" type="button" data-jump="helmet" style="min-height:30px;padding:0 10px">头盔</button>。
+      </div>
+
+      <div class="shop-quick" aria-label="更多 HAAVK 模块">
+        <a href="haavk.html#about">01 企业概览</a>
+        <a href="haavk.html#relink">02 Relink 脑机</a>
+        <a href="haavk.html#executives">03 哈夫克高层</a>
+        <a href="haavk.html#metrics">04 数据看板</a>
+        <a href="haavk.html#facilities">05 业务与设施</a>
+        <a href="haavk.html#modules">06 模块总览</a>
+        <a href="employees.html">07 年度优秀员工</a>
+        <a href="game-tetris.html">08 HAAVK 方块</a>
+        <a href="sources.html#facts">09 来源与补充事实</a>
+        <a href="console.html">10 返回控制台</a>
+      </div>
+
+      <p class="shop-footnote">说明：本页为《三角洲行动》世界观设定资料的编辑整理，为非官方粉丝站内容，不代表游戏官方或真实军需交易。HAAVK 军需界面由 HAAVK × 4886（智鳖部落）合作呈现；4886 牛逼，mk4 牛逼。</p>
+    </section>
+  </main>
+
+  <footer class="hk-footer">
+    <div class="hk-shell">
+      <div class="hk-footer__top">
+        <div>
+          <div class="hk-footer__brand"><img src="assets/images/haavk-mark.svg" alt="" width="34" height="34">HAAVK<small>Haavk Corporation · Quartermaster</small></div>
+          <p class="hk-footer__coop">HAAVK × 4886（智鳖部落） · 合作呈现</p>
+          <p class="hk-note" style="margin-top:12px;color:#a9c0dc!important">非官方粉丝站，与《三角洲行动》及哈夫克官方无关。装备名称、数值与游戏内标价来自公开资料，仅作设定展示。</p>
+        </div>
+        <div class="hk-footer__cols">
+          <div>
+            <h3>HAAVK</h3>
+            <a href="haavk.html">企业档案</a>
+            <a href="haavk.html#executives">哈夫克高层</a>
+            <a href="employees.html">年度优秀员工</a>
+          </div>
+          <div>
+            <h3>控制台</h3>
+            <a href="equipment.html">装备购买</a>
+            <a href="game-tetris.html">HAAVK 方块</a>
+            <a href="console.html">返回控制台</a>
+             <a href="sources.html#facts">来源说明</a>
+          </div>
+        </div>
+      </div>
+      <div class="hk-footer__bottom">
+        <span>© 2026 HAAVK × 4886（智鳖部落） · 非官方粉丝站 · 非商业设定展示</span>
+        <span>来源与致谢见 <a href="sources.html#credits">来源说明</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="shop-toast" id="shop-toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (function () {
+    "use strict";
+    var tabs = Array.prototype.slice.call(document.querySelectorAll(".shop-tab[data-filter]"));
+    var cards = Array.prototype.slice.call(document.querySelectorAll(".shop-card"));
+    var empty = document.getElementById("shop-empty");
+    var jumpBtns = Array.prototype.slice.call(document.querySelectorAll(".shop-tab[data-jump]"));
+    var cartCount = document.getElementById("cart-count");
+    var toast = document.getElementById("shop-toast");
+    var cart = [];
+    var toastTimer = null;
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("is-on");
+      if (toastTimer) { clearTimeout(toastTimer); }
+      toastTimer = setTimeout(function () { toast.classList.remove("is-on"); }, 2200);
+    }
+    function applyFilter(filter) {
+      var shown = 0;
+      cards.forEach(function (card) {
+        var match = filter === "all" || card.getAttribute("data-cat") === filter;
+        card.hidden = !match;
+        if (match) { shown++; }
+      });
+      tabs.forEach(function (t) {
+        t.setAttribute("aria-selected", t.getAttribute("data-filter") === filter ? "true" : "false");
+      });
+      empty.hidden = shown !== 0;
+    }
+    tabs.forEach(function (t) {
+      t.addEventListener("click", function () { applyFilter(t.getAttribute("data-filter")); });
+    });
+    jumpBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var target = b.getAttribute("data-jump");
+        applyFilter(target);
+        tabs.forEach(function (t) {
+          if (t.getAttribute("data-filter") === target) { t.setAttribute("aria-selected", "true"); }
+        });
+      });
+    });
+    document.querySelectorAll(".shop-buy").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var id = btn.getAttribute("data-buy");
+        var name = btn.closest(".shop-card").querySelector(".shop-card__name").textContent;
+        if (cart.indexOf(id) === -1) {
+          cart.push(id);
+          cartCount.textContent = String(cart.length);
+          btn.classList.add("is-added");
+          btn.textContent = "已加入军需单 ✓";
+          showToast("已加入军需单：" + name + "（演示，不会产生订单）");
+        } else {
+          showToast(name + " 已在军需单中（演示模式，不接真实支付）");
+        }
+      });
+    });
+    // mobile nav toggle
+    var toggle = document.querySelector(".hk-nav-toggle");
+    var nav = document.getElementById("hk-nav");
+    if (toggle && nav) {
+      toggle.addEventListener("click", function () {
+        var open = nav.classList.toggle("is-open");
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        toggle.setAttribute("aria-label", open ? "关闭导航" : "打开导航");
+      });
+      nav.addEventListener("click", function (e) {
+        if (e.target.closest("a")) {
+          nav.classList.remove("is-open");
+          toggle.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+    // reveal micro-animation
+    var items = document.querySelectorAll(".hk-reveal");
+    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) { entry.target.classList.add("is-in"); io.unobserve(entry.target); }
+        });
+      }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
+      items.forEach(function (el) { io.observe(el); });
+    } else {
+      items.forEach(function (el) { el.classList.add("is-in"); });
+    }
+    applyFilter("all");
+  })();
+  </script>
+</body>
+</html>
